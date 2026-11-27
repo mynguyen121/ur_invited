@@ -1,0 +1,74 @@
+building_id,venue_name,venue_cap
+1,Main area,100
+2,Main Court,200
+3,Main area,120
+4,Room 106,25
+4,Room 203H,40
+5,Restaurant,80
+6,Room 601,60
+7,Kearns Center,100
+7,Room 1-101,25
+7,Room 2-110C,30
+7,Room 2-110E,50
+7,Room 2110D,40
+7,Todd Auditorium,150
+8,Room 302,30
+8,Room 401,25
+8,Room 403,40
+8,Room 404,60
+9,Dean's Dining,80
+9,Orchestra Pit,120
+10,Multiple residence halls,30
+11,Room 206,50
+11,Room 305 (Control Room),40
+12,Room 308,50
+12,Room 309,50
+12,Room 325,25
+13,Dryden Theatre,40
+14,Community Kitchen,120
+15,Community Room,60
+16,Aerobics Studio,120
+16,Basketball Court A,300
+16,Leibner-Cooper Room,30
+16,Palestra,500
+16,Pool,200
+16,Turf,400
+17,Plaza,400
+18,Hoyt Auditorium (Room 104),300
+19,Hubbell Auditorium,300
+20,Room 201,60
+21,Chapel Sanctuary,200
+21,Mack Catholic Center,100
+21,Mack Catholic Center Multipurpose Room,80
+21,River Room,80
+22,Carol Simon Hall,100
+23,Courtyard,500
+24,Room 321,40
+25,104 Dance Studio,80
+26,Online Event,1000
+27,Room 307,40
+28,Event space,80
+29,Kessler Forum,80
+29,Welles-Brown Room,30
+30,Atrium,80
+31,Eisenberg Rotunda,150
+32,Field,500
+33,Starbucks,80
+34,Strong Auditorium,150
+34,Upper Strong Auditorium,300
+35,Room 1400,60
+36,First Floor Lounge,80
+37,Expression Wall,60
+37,Feldman Ballroom,150
+37,Havens Lounge,120
+37,Hirst Lounge,120
+37,May Room,60
+37,Room 103 (Graphic Arts Suite),25
+37,Room 104,40
+37,Room 121,40
+37,Room 201,30
+37,Rooms 121-122,40
+37,Ruth Merrill Center,25
+37,Shops @ Wilco,120
+38,Quadrangle,500
+39,Parking Lot,400
