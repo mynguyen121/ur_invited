@@ -1,8 +1,8 @@
 # UR Invited
 
-**UR Invited** is a relational database project for discovering University of Rochester events and managing club memberships, event hosting, and RSVPs.
+**UR Invited** is a relational database project for discovering University of Rochester events and managing club memberships, events, and RSVPs.
 
-The project focuses on relational database design, data integration, data preparation, integrity constraints, bulk data loading, and SQL-based operations. It uses real university event data from CCC (https://ccc.rochester.edu/home_login) and supplements unavailable information with synthesized data to create a connected dataset for database operations and testing.
+The project focuses on relational database design, data integration, data preparation, integrity constraints, bulk data loading, and SQL-based operations. It uses real university event data from CCC (https://ccc.rochester.edu/home_login) and supplements unavailable information with synthesized data to create a dataset for database operations and testing.
 
 > **Project Status:** Database design and database implementation are completed. Web application is currently under development.
 
@@ -15,13 +15,12 @@ UR Invited explores how a relational database can support these relationships wh
 
 The project addresses three main challenges:
 
-- **Relational data modeling:** Representing events, clubs, attendees, locations, memberships, and RSVP relationships without duplicating data.
-- **Data availability:** Preparing a sufficiently connected dataset when source information is incomplete or unavailable.
-- **Data integrity:** Maintaining relationships between entities through keys, constraints, and structured database operations.
+- **Relational data modeling:** Representing events, clubs, attendees, locations, memberships, and RSVP relationships while minimizing redundant data.
+- **Data integrity:** Enforcing relationships between records through primary keys, foreign keys, and database constraints.
 
 ## Database Design
 
-The database consists of 12 relations covering attendees, university users, guests, clubs, events, locations, categories, memberships, management relationships, hosting relationships, and RSVPs.
+The database consists of 12 relations: attendees, university users, guests, clubs, events, locations, categories, memberships, management relationships, hosting relationships, and RSVPs.
 
 
 ### Entity-Relationship Diagram
@@ -33,10 +32,10 @@ The database consists of 12 relations covering attendees, university users, gues
 
 | Relation | Description |
 |---|---|
-| `attendee` | Common attendee information |
-| `ur_user` | University of Rochester users |
-| `guest` | Non-UR attendees |
-| `club` | Student organizations |
+| `attendee` | Attendee basic information |
+| `ur_user` | University of Rochester users information |
+| `guest` | Non-UR attendees information |
+| `club` | Student organizations information |
 | `event` | Event details, dates, and associated information |
 | `event_category` | Event classification |
 | `building` | Campus and event buildings |
@@ -48,20 +47,20 @@ The database consists of 12 relations covering attendees, university users, gues
 
 ### Design Considerations
 
-- **Supertype/subtype modeling:** `attendee` provides a shared identity for `ur_user` and `guest`, allowing participation relationships to reference a common entity.
-- **Associative relations:** `rsvp`, `hosts`, `member_of`, and `manages` represent relationships between entities while supporting relational integrity.
-- **Composite keys:** Used where multiple attributes collectively identify a record or relationship.
-- **Location modeling:** `building` and `venue` separate building-level information from individual event locations.
+- **Shared attendee model:** `attendee` serves as the common entity for `ur_user` and `guest`, allowing both to be referenced through a shared 'attendee' identity rather than maintaining separate participation structures.
+- **Associative relations:** separate tables represent RSVP responses, club memberships, club management roles, and event hosting, keeping these relationships independent of the core entity records.
+- **Composite keys:** Used to uniquely identify records in relationships or entities where a single attribute is insufficient.
+- **Location modeling:** `building` and `venue` distinguish campus buildings from specific locations within them, allowing events to reference more precise locations.
 
 ## Data Preparation
 
 ### Source Data
 
-A portion of the event dataset originates from University of Rochester event information. Source records were organized into the database structure, with unavailable information supplemented using synthetic data.
+A portion of the event dataset is from University of Rochester CCC (https://ccc.rochester.edu/home_login). Source records were organized into the database structure, with unavailable information was synthesized.
 
 ### Data Supplementation
 
-Synthetic data was created to populate the database and support interconnected queries and operations, including:
+Synthetic data includes:
 
 - User and guest records
 - Club membership and management relationships
@@ -199,24 +198,12 @@ SOURCE load.sql;
 
 Ensure the CSV files are located in the paths referenced by `load.sql` and that `LOCAL INFILE` is enabled if required by your SQL client.
 
-## Limitations
-
-- Some event information was unavailable and supplemented with synthetic data; supplemented attributes are not verified event information.
-- Users, guests, memberships, management relationships, and RSVP records are synthetic.
-- Event categories and access classifications may rely on assumptions or keyword-based rules.
-- RSVP records represent simulated responses, not actual attendance.
-- Application-level authorization is not implemented.
-- The database has not been benchmarked for production-scale workloads.
-
 ## Future Development
 
-- Build a web interface for event discovery.
+- Build a web interface for event finding.
 - Implement filtering by date, category, club, and location.
-- Add authentication and access control for public, student, and club-member events.
+- Add authentication and access control for public, and student-only events.
 - Implement event RSVP workflows.
 - Develop analytics for event distribution, RSVP patterns, and club activity.
-- Improve data preparation, reproducibility, and validation automation.
 
 ---
-
-*UR Invited is a portfolio project, not an official University of Rochester event platform.*
