@@ -1,0 +1,4 @@
+attendee_id,ur_id,first_name,last_name,password,class_year,pronouns,is_eboard
+1,10000001,Ana,Sample,pw-one,2028,she/her,1
+2,10000002,Ben,Sample,pw-two,2029,he/him,0
+3,10000003,Cara,Sample,pw-three,\N,\N,0

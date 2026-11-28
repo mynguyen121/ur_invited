@@ -1,0 +1,19 @@
+# Optional: a throw-away MariaDB for running the pipeline (`make db-up`).
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_PASSWORD:-change-me}
+      MARIADB_DATABASE: ${DB_NAME:-ur_invited}
+    ports:
+      - "127.0.0.1:${DB_PORT:-3306}:3306"
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_general_ci"]
+    volumes:
+      - ur_invited_db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  ur_invited_db:
