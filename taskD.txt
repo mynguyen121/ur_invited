@@ -1,0 +1,44 @@
+Task D - UR Invited (Team 4)
+
+1. Team members and NetIDs
+   My Nguyen - 32778113
+   Arwa Saghiri - 32526974
+   Linh Nguyen - 32779622
+
+2. Public URL (Betaweb)
+
+   The deployed website can be accessed at: 
+
+   http://betaweb.csug.rochester.edu/~mnguy41/taskD/index.php
+   
+3. Local Website (XAMPP)
+
+   If the public website is unavailable, run the website locally using XAMPP.
+
+   - Install and start Apache and MySQL in XAMPP.
+   - Place the entire URinvited project folder inside XAMPP's htdocs directory.
+   - Create the urinvited database in phpMyAdmin.
+   - Import the database schema and data using create.sql and load.sql.
+
+   If importing load.sql through phpMyAdmin fails because LOAD DATA LOCAL INFILE is restricted, use the following command instead.
+
+   Open Command Prompt (CMD), navigate to the directory containing load.sql, and run:
+
+   C:\xampp\mysql\bin\mysql.exe --local-infile=1 -u root urinvited < load.sql   
+   
+   The link should be accessed via:
+   http://localhost/URinvited/taskD/index.php
+
+
+4. How to access each user role
+   Start at the URL above. No setup is needed.
+   - Guest: click "Continue as guest" and browse or RSVP with just an email.
+   - Student: log in with EMAIL / PASSWORD from the login page.
+   - E-board member: log in with EMAIL / PASSWORD. This account manages
+     CLUB NAME and sees the Dashboard (create, edit, delete events).
+   Other pages: "Browse the database tables" on the home page shows all 12 relations.
+
+5. Contributions
+   My: task A and C
+   Arwa: task B and task D
+   Linh: task D
