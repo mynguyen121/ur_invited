@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="css/style.css">
+        <title>Sign Up | URinvited</title>
+    </head>
+
+    <body>
+        <header>
+            <a href="index.html">
+            <img src="images/logo.png"
+             alt="URinvited Home"
+             style="width: 200px; height: auto;">
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a> |
+                <a href="search.html">Browse Events</a>
+            </nav>
+        </header>
+
+        <hr>
+
+        <main>
+            <section class="auth-container">
+                <h2>Sign Up</h2>
+
+                <p>Create your University of Rochester account.</p>
+
+                <!-- PHP: Display registration error messages -->
+
+                <form action="signup.php" method="post">
+
+                    <p>
+                        <label for="first_name">First Name:</label>
+                        <br>
+                        <input type="text"
+                               id="first_name"
+                               name="first_name"
+                               maxlength="40"
+                               required>
+                    </p>
+
+                    <p>
+                        <label for="last_name">Last Name:</label>
+                        <br>
+                        <input type="text"
+                               id="last_name"
+                               name="last_name"
+                               maxlength="40"
+                               required>
+                    </p>
+
+                    <p>
+                        <label for="email">University Email:</label>
+                        <br>
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               maxlength="100"
+                               required>
+                    </p>
+
+                    <p>
+                        <label for="ur_id">University ID:</label>
+                        <br>
+                        <input type="text"
+                               id="ur_id"
+                               name="ur_id"
+                               minlength="8"
+                               maxlength="8"
+                               required>
+                    </p>
+
+                    <p>
+                        <label for="class_year">Class Year:</label>
+                        <br>
+                        <input type="text"
+                               id="class_year"
+                               name="class_year"
+                               pattern="[0-9]{4}"
+                               maxlength="4">
+                    </p>
+
+                    <p>
+                        <label for="pronouns">Pronouns:</label>
+                        <br>
+                        <input type="text"
+                               id="pronouns"
+                               name="pronouns"
+                               maxlength="20">
+                    </p>
+
+                    <p>
+                        <label for="password">Password:</label>
+                        <br>
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               minlength="8"
+                               autocomplete="new-password"
+                               required>
+                    </p>
+
+                    <p>
+                        <label for="confirm_password">
+                            Confirm Password:
+                        </label>
+                        <br>
+                        <input type="password"
+                               id="confirm_password"
+                               name="confirm_password"
+                               minlength="8"
+                               autocomplete="new-password"
+                               required>
+                    </p>
+
+                    <button type="submit">Sign Up</button>
+
+                    <button type="reset">Clear Form</button>
+
+                </form>
+
+                <hr>
+
+                <p>
+                    Already have an account?
+                    <a href="login.html">Log In</a>
+                </p>
+
+                <p>
+                    <a href="search.html">Continue as Guest</a>
+                </p>
+
+            </section>
+        </main>
+
+        <hr>
+
+        <footer>
+            <small>URinvited © 2026</small>
+        </footer>
+    </body>
+</html>

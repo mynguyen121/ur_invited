@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="css/style.css">
+        <title>Club Dashboard | URinvited</title>
+    </head>
+
+    <body>
+        <header>
+            <a href="index.html">
+            <img src="images/logo.png"
+             alt="URinvited Home"
+             style="width: 200px; height: auto;">
+            </a>
+
+            <h1>Club Dashboard</h1>
+
+            <p>
+                <strong><!-- club name --></strong>
+            </p>
+
+            <nav aria-label="Main navigation">
+                <a href="search.html">Browse events </a> |
+                <a href="profile.html"> Profile</a>
+            </nav>
+        </header>
+
+        <hr>
+
+        <main>
+            
+<details>
+    <summary>
+        <strong>+ Create New Event</strong>
+    </summary>
+
+    <h2>Create Event</h2>
+
+    <form action="save_event.php"
+          method="post"
+          enctype="multipart/form-data">
+
+        <p>
+            <label for="event_name">Title:</label>
+            <input type="text" id="event_name"
+                   name="event_name" required>
+        </p>
+
+        <p>
+            <label for="description">Description:</label>
+            <br>
+            <textarea id="description"
+                      name="description"
+                      rows="5" cols="50"
+                      required></textarea>
+        </p>
+
+        <p>
+            <label for="event_date">Date:</label>
+            <input type="date" id="event_date"
+                   name="event_date" required>
+        </p>
+
+        <p>
+            <label for="start_time">Start time:</label>
+            <input type="time" id="start_time"
+                   name="start_time" required>
+
+            <label for="end_time">End time:</label>
+            <input type="time" id="end_time"
+                   name="end_time" required>
+        </p>
+
+        <p>
+            <label for="building_id">Building:</label>
+            <select id="building_id"
+                    name="building_id" required>
+                <option value="">Select a building</option>
+                <!-- options of buildings -->
+            </select>
+        </p>
+
+        <p>
+            <label for="venue_name">Venue:</label>
+            <select id="venue_name"
+                    name="venue_name" required>
+                <option value="">Select a venue</option>
+                <!-- options of venues -->
+            </select>
+        </p>
+
+        <p>
+            <label for="category_id">Category:</label>
+            <select id="category_id"
+                    name="category_id" required>
+                <option value="">Select a category</option>
+                <!-- envent categories -->
+            </select>
+        </p>
+
+        <fieldset>
+            <legend>Event access</legend>
+
+            <input type="radio" id="open"
+                   name="access_level"
+                   value="open" required>
+            <label for="open">Open event</label>
+
+            <input type="radio" id="member"
+                   name="access_level"
+                   value="member">
+            <label for="member">Member only</label>
+        </fieldset>
+
+        <fieldset>
+            <legend>RSVP required?</legend>
+
+            <input type="radio" id="rsvp_yes"
+                   name="rsvp_required"
+                   value="1" required>
+            <label for="rsvp_yes">Yes</label>
+
+            <input type="radio" id="rsvp_no"
+                   name="rsvp_required"
+                   value="0">
+            <label for="rsvp_no">No</label>
+        </fieldset>
+
+        <p>
+            <label for="max_capacity">Maximum capacity:</label>
+            <input type="number" id="max_capacity"
+                   name="max_capacity" min="1" required>
+        </p>
+
+        <p>
+            <label for="poster">Event poster:</label>
+            <input type="file" id="poster"
+                   name="poster" accept="image/*">
+        </p>
+
+        <button type="submit">Save Event</button>
+        <button type="reset">Clear Form</button>
+
+    </form>
+</details>
+
+            <hr>
+
+            <section>
+                <h2>Your Club's Events - RSVP Overview</h2>
+
+                <table>
+                    <caption>Events hosted by your club</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Event</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Going</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <!-- php loop -->
+
+                        <tr>
+                            <td><!-- name of event --></td>
+
+                            <td><!-- event date --></td>
+
+                            <td>
+                                <!-- count of confirmed rsvp -->
+                                /
+                                <!-- maximum caapcitity -->
+                            </td>
+
+                            <td>
+                                <!-- edit event link -->
+                                <!-- view event link -->
+                            </td>
+                        </tr>
+
+                        <!-- loop ends here -->
+                    </tbody>
+                </table>
+
+                <!-- if club has no events show messgae -->
+            </section>
+        </main>
+
+        <hr>
+
+        <footer>
+            <small>URinvited © 2026</small>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="css/style.css">
+        <title>Event Search | URinvited</title>
+    </head>
+
+    <body>
+        <header>
+            <a href="index.html">
+                <img src="images/logo.png"
+                     alt="URinvited Home"
+                     style="width: 200px; height: auto;">
+            </a>
+
+            <h1>Events</h1>
+
+            <nav>
+                <!-- if logged in -->
+                <a href="profile.html">Profile</a> |
+                <a href="my-events.html">My Events</a>
+
+                <!-- otherwise show these to guests -->
+                <a href="login.html">Log-in</a> |
+                <a href="signup.html">Sign up</a>
+            </nav>
+        </header>
+
+        <hr>
+
+        <main>
+            <!-- display feedback and error messages -->
+
+            <section>
+                <form action="search.html" method="get">
+
+                    <label for="search">Search:</label>
+                    <input type="search" id="search" name="search"
+                           placeholder="Search events">
+
+                    <label for="category_id">Category:</label>
+                    <select id="category_id" name="category_id">
+                        <option value="">All categories</option>
+
+                        <!-- get event categories -->
+                    </select>
+
+                    <label for="club_id">Club:</label>
+                    <select id="club_id" name="club_id">
+                        <option value="">All clubs</option>
+
+                        <!-- get clubs -->
+                    </select>
+
+                    <label for="start_date">From:</label>
+                    <input type="date" id="start_date"
+                           name="start_date">
+
+                    <label for="end_date">To:</label>
+                    <input type="date" id="end_date"
+                           name="end_date">
+
+                    <label for="access_level">Access:</label>
+                    <select id="access_level" name="access_level">
+                        <option value="">All events</option>
+                        <option value="Public">Public</option>
+
+                        <!-- show only to logged-in users (aka students) -->
+                        <option value="Students">Students</option>
+                        <option value="Members">Members</option>
+                    </select>
+
+                    <label>
+                        <input type="checkbox" name="upcoming" value="1">
+                        Upcoming only
+                    </label>
+
+                    <!-- preserving the filters after searching -->
+
+                    <button type="submit">Search</button>
+
+                    <a href="search.html">Clear filters</a>
+
+                </form>
+            </section>
+
+            <hr>
+
+            <section>
+                <p>
+                    <!-- number of matching events -->
+                    event(s) shown
+
+                    <!-- show message if the 100-event limit is reached -->
+                </p>
+
+                <!-- if no matching events are found -->
+                <!-- <p>No events found.</p> -->
+
+                <div class="event-grid">
+
+                    <!-- only show events the visitor is allowed to view -->
+
+                    <!-- repeat this for each matching event -->
+
+                    <article>
+
+                        <h3>
+                            <!-- event name -->
+                        </h3>
+
+                        <p>
+                            <strong>Date:</strong>
+                            <!-- event date -->
+                        </p>
+
+                        <p>
+                            <strong>Time:</strong>
+                            <!-- etart time --> -
+                            <!-- end time -->
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            <!-- building name -->
+                            <!-- venue name -->
+                        </p>
+
+                        <p>
+                            <strong>Category:</strong>
+                            <!-- event category -->
+                        </p>
+
+                        <p>
+                            <strong>Access:</strong>
+                            <!-- event access level -->
+                        </p>
+
+                        <!-- add event id in the link -->
+
+                        <a class="button" href="event.html">
+                            View Event
+                        </a>
+
+                    </article>
+
+                    <!-- end of loop -->
+
+                </div>
+            </section>
+        </main>
+
+        <hr>
+
+        <footer>
+            <small>URinvited © 2026</small>
+        </footer>
+    </body>
+</html>

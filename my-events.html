@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="css/style.css">
+        <title>My Events | URinvited</title>
+    </head>
+
+    <body>
+        <header>
+            <a href="index.html">
+            <img src="images/logo.png"
+             alt="URinvited Home"
+             style="width: 200px; height: auto;">
+            </a>
+            <h1>My Events</h1>
+
+            <nav aria-label="Main navigation">
+                <a href="search.html">Browse Events </a> |
+                <a href="profile.html"> My Profile</a>
+            </nav>
+        </header>
+
+        <hr>
+
+        <main>
+            <section>
+                <h2>My RSVPs</h2>
+
+                <p>
+                    View the events you have registered for
+                    and manage your RSVPs.
+                </p>
+
+                <table>
+                    <caption>Your event registrations</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Event</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Time</th>
+                            <th scope="col">Location</th>
+                            <th scope="col">RSVP Status</th>
+                            <th scope="col">Registered On</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <!-- php loop -->
+
+                        <tr>
+                            <td>
+                                <!-- event name -->
+                            </td>
+
+                            <td>
+                                <!-- event date -->
+                            </td>
+
+                            <td>
+                                <!-- start time -->
+                                <!-- end time -->
+                            </td>
+
+                            <td>
+                                <!-- building name -->
+                                <!-- venue name -->
+                            </td>
+
+                            <td>
+                                <!-- rsvp status -->
+                            </td>
+
+                            <td>
+                                <!-- rsvp timestamp -->
+                            </td>
+
+                            <td>
+                                
+                                <form action="cancel_rsvp.php"
+                                      method="post">
+
+                                    <button type="submit" disabled>
+                                        Cancel RSVP
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        <!-- end loop -->
+                    </tbody>
+                </table>
+
+                <!-- show messaage if no rsvps -->
+
+            </section>
+
+            <p>
+                <a href="search.html">Find More Events</a>
+            </p>
+        </main>
+
+        <hr>
+
+        <footer>
+            <small>URinvited © 2026</small>
+        </footer>
+    </body>
+</html>

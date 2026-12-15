@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="css/style.css">
+        <title>Log In | URinvited</title>
+    </head>
+
+    <body>
+        <header>
+            <a href="index.html">
+            <img src="images/logo.png"
+             alt="URinvited Home"
+             style="width: 200px; height: auto;">
+            </a>
+
+            <nav aria-label="Main navigation">
+                <a href="index.html">Home</a> |
+                <a href="search.html">Browse Events</a>
+            </nav>
+        </header>
+
+        <hr>
+
+        <main>
+            <section class="auth-container">
+                <h2>Log In</h2>
+
+                <p>Log in to your University of Rochester account.</p>
+
+                <!-- PHP: Display login error message if authentication fails -->
+
+                <form action="login.php" method="post">
+
+                    <p>
+                        <label for="email">Email:</label>
+                        <br>
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               autocomplete="username"
+                               required>
+                    </p>
+
+                    <p>
+                        <label for="password">Password:</label>
+                        <br>
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               autocomplete="current-password"
+                               required>
+                    </p>
+
+                    <button type="submit">Log In</button>
+
+                </form>
+
+                <hr>
+
+                <p>
+                    Don't have an account?
+                    <a href="signup.html">Sign Up</a>
+                </p>
+
+                <p>
+                    <a href="search.html">Continue as Guest</a>
+                </p>
+            </section>
+        </main>
+
+        <hr>
+
+        <footer>
+            <small>URinvited © 2026</small>
+        </footer>
+    </body>
+</html>

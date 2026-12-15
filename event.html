@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="css/style.css">
+        <title>Event Details | URinvited</title>
+    </head>
+
+    <body>
+        <header>
+            <a href="index.html">
+                <img src="images/logo.png"
+                     alt="URinvited Home"
+                     style="width: 200px; height: auto;">
+            </a>
+
+            <h1>URinvited | Events</h1>
+
+            <nav aria-label="Main navigation">
+                <a href="search.html">Browse Events</a> |
+
+                <!-- show profile if logged in -->
+                <a href="profile.html">Profile</a>
+
+                <!-- if not show log in -->
+                <a href="login.html">Log in</a>
+            </nav>
+        </header>
+
+        <hr>
+
+        <main>
+            <!-- display feedback and error messages -->
+
+            <article>
+                <header>
+                    <h2>
+                        <!-- event name -->
+                    </h2>
+
+                    <p>
+                        Hosted by
+                        <!-- names of clubs that are hosting -->
+                    </p>
+                </header>
+
+                <section>
+                    <h3>Event Information</h3>
+
+                    <p>
+                        🕒
+                        <!-- event date -->
+                        <br>
+                        <!-- start time --> -
+                        <!-- end time -->
+                    </p>
+
+                    <p>
+                        📍
+                        <!-- building name -->
+                        <!-- venue name -->
+                    </p>
+
+                    <p>
+                        <strong>
+                            <!-- event access level -->
+                        </strong>
+                    </p>
+
+                    <p>
+                        Category:
+                        <!-- event category -->
+                    </p>
+
+                    <p>
+                        Going:
+                        <!-- count of confirmed rsvp -->
+                        /
+                        <!-- max capacity of venue -->
+                    </p>
+
+                    <!-- if rsvp is required hsow this -->
+
+                    <p>RSVP required</p>
+
+                    <!-- if they're logged in and already registered -->
+
+                    <p>You are registered for this event.</p>
+
+                    <form action="cancel_rsvp.php" method="post">
+                        <input type="hidden" name="event_id" value="">
+                        <!-- id of even -->
+
+                        <button type="submit" disabled>
+                            Cancel RSVP
+                        </button>
+                    </form>
+
+                    <!-- if they're logged in but not registered then they can register -->
+
+                    <form action="rsvp.php" method="post">
+                        <input type="hidden" name="event_id" value="">
+                        <!-- id of even -->
+
+                        <button type="submit" disabled>
+                            Register
+                        </button>
+                    </form>
+
+                    <!-- if they're not logged in then they're a guest (public) -->
+
+                    <form action="rsvp.php" method="post">
+                        <input type="hidden" name="event_id" value="">
+                        <!-- id of event -->
+
+                        <p>
+                            <label for="email">
+                                Your email (guest RSVP):
+                            </label>
+                            <br>
+                            <input type="email" id="email"
+                                   name="email" required>
+                        </p>
+
+                        <button type="submit" disabled>
+                            Register
+                        </button>
+
+                        <button type="submit"
+                                formaction="cancel_rsvp.php" disabled>
+                            Cancel RSVP
+                        </button>
+                    </form>
+
+                    <!-- shows this if rsvp not required -->
+
+                    <p>RSVP not required</p>
+
+                    <!-- shows only if the user is an eboard member of club that hosts event -->
+
+                    <p>
+                        <a class="button" href="edit_event.html">
+                            Edit this event
+                        </a>
+                    </p>
+                </section>
+
+                <section>
+                    <h3>Details</h3>
+
+                    <p>
+                        <!-- event description -->
+                    </p>
+                </section>
+            </article>
+        </main>
+
+        <hr>
+
+        <footer>
+            <small>URinvited © 2026</small>
+        </footer>
+    </body>
+</html>
