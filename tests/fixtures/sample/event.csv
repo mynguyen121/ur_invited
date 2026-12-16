@@ -1,0 +1,6 @@
+event_id,event_name,description,event_date,start_time,end_time,access_level,rsvp_required,max_capacity,building_id,venue_name,category_id,poster_hex
+1,Open Mic Night,"Line one
+Line two, with ""quotes"" and a comma",8/27/2026,17:00:00,18:30:00,Public,1,50,1,Main area,1,89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d49444154789c6360000002000001e221bc330000000049454e44ae426082
+2,Late Night Games,Overnight event,8/28/2026,21:00:00,1:00:00,Students,1,25,1,Room 101,1,\N
+3,Chess Members Meetup,\N,2026-09-02,9:00:00,10:00:00,Members,1,10,2,Atrium,2,\N
+4,Virtual Talk,\N,9/03/2026,12:00:00,13:00:00,Public,0,100,\N,\N,\N,\N

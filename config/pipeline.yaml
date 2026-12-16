@@ -1,0 +1,39 @@
+# UR Invited ETL configuration. Paths are relative to the repository root.
+# Database credentials are intentionally NOT stored here: set DB_HOST, DB_PORT,
+# DB_USER, DB_PASSWORD and DB_NAME in the environment or in a git-ignored .env
+# file (see .env.example).
+
+paths:
+  raw_dir: data               # the 12 source CSVs (see README, "Source data")
+  processed_dir: data/processed   # cleaned, load.sql-compatible CSVs written by `transform`
+  rejects_dir: data/rejects       # rows quarantined in lenient mode
+  report_dir: reports             # run report (JSON) written by `run`
+  ddl: create.sql
+  queries: queries.sql
+  load_sql: load.sql
+
+transform:
+  # Tried in order. The raw event/rsvp exports use US-style dates (M/D/YYYY),
+  # which a plain LOAD DATA into a DATE column silently turns into 0000-00-00.
+  date_formats: ["%m/%d/%Y", "%Y-%m-%d"]
+  time_formats: ["%H:%M:%S", "%H:%M"]
+  timestamp_formats: ["%Y-%m-%d %H:%M:%S", "%m/%d/%Y %H:%M:%S"]
+  # Raw passwords in the synthetic data are plain text. Hash them (bcrypt, $2y$
+  # prefix, verifiable with PHP password_verify) before they reach the database.
+  hash_passwords: true
+  bcrypt_rounds: 10
+
+validation:
+  # true  -> any error-level data problem aborts the run (nothing is loaded).
+  # false -> offending rows (and rows that depend on them) are written to
+  #          rejects_dir and the remaining clean data is loaded.
+  strict: true
+
+database:
+  batch_size: 200
+  create_if_missing: true   # CREATE DATABASE IF NOT EXISTS (utf8mb4)
+  recreate_schema: true     # run create.sql (DROP TABLE IF EXISTS + CREATE TABLE) before loading
+
+logging:
+  level: INFO
+  file: logs/etl.log
